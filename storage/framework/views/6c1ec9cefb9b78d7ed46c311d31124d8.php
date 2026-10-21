@@ -1,3 +1,5 @@
+
+
 <?php $__env->startSection('body'); ?>
 
     
@@ -16,7 +18,7 @@
                 <a href="#tentang"      class="hover:text-emerald-600 transition relative after:absolute after:-bottom-0.5 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-emerald-500 after:transition-all">Tentang</a>
                 <a href="#cara-kerja"   class="hover:text-emerald-600 transition relative after:absolute after:-bottom-0.5 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-emerald-500 after:transition-all">Cara Kerja</a>
                 <a href="#jenis-sampah" class="hover:text-emerald-600 transition relative after:absolute after:-bottom-0.5 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-emerald-500 after:transition-all">Jenis Sampah</a>
-                <a href="<?php echo e(route('leaderboard')); ?>" class="hover:text-emerald-600 transition relative after:absolute after:-bottom-0.5 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-emerald-500 after:transition-all">🏆 Leaderboard</a>
+                <a href="<?php echo e(route('leaderboard')); ?>" class="hover:text-emerald-600 transition relative after:absolute after:-bottom-0.5 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-emerald-500 after:transition-all">Leaderboard</a>
             </div>
 
             
@@ -54,7 +56,7 @@
             <a href="#tentang"      onclick="toggleNavMenu()" class="block px-3 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-emerald-50 hover:text-emerald-700 transition">Tentang</a>
             <a href="#cara-kerja"   onclick="toggleNavMenu()" class="block px-3 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-emerald-50 hover:text-emerald-700 transition">Cara Kerja</a>
             <a href="#jenis-sampah" onclick="toggleNavMenu()" class="block px-3 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-emerald-50 hover:text-emerald-700 transition">Jenis Sampah</a>
-            <a href="<?php echo e(route('leaderboard')); ?>" class="block px-3 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-emerald-50 hover:text-emerald-700 transition">🏆 Leaderboard</a>
+            <a href="<?php echo e(route('leaderboard')); ?>" class="block px-3 py-2.5 rounded-xl text-slate-700 font-medium hover:bg-emerald-50 hover:text-emerald-700 transition">Leaderboard</a>
             <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
                 <?php if(auth()->guard()->check()): ?>
                     <a href="<?php echo e(auth()->user()->role === 'admin' ? route('admin.dashboard') : route('user.dashboard')); ?>"
@@ -92,7 +94,7 @@
                 <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
                     <a href="<?php echo e(auth()->check() ? (auth()->user()->role === 'admin' ? route('admin.dashboard') : route('user.dashboard')) : route('register')); ?>"
                        class="text-center px-7 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition hover:-translate-y-0.5 transform">
-                        Mulai Sekarang 🚀
+                        Mulai Sekarang →
                     </a>
                     <a href="#tentang"
                        class="text-center px-7 py-3.5 bg-white text-slate-700 font-semibold rounded-xl border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition">
@@ -105,15 +107,15 @@
             <div class="grid grid-cols-2 gap-4">
                 <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-md border border-emerald-100 text-center hover:shadow-lg transition hover:-translate-y-1 transform">
                     <div class="text-3xl sm:text-4xl font-black text-emerald-600"><?php echo e(number_format($total_users)); ?>+</div>
-                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-2">👥 Nasabah Aktif</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-2">Nasabah Aktif</div>
                 </div>
                 <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-md border border-emerald-100 text-center hover:shadow-lg transition hover:-translate-y-1 transform">
                     <div class="text-3xl sm:text-4xl font-black text-emerald-600"><?php echo e(number_format($total_waste, 1)); ?></div>
-                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-2">♻️ kg Terdaur Ulang</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium mt-2">kg Terdaur Ulang</div>
                 </div>
                 <div class="col-span-2 bg-gradient-to-br from-emerald-600 to-teal-500 p-5 rounded-2xl shadow-md text-center text-white hover:shadow-lg transition hover:-translate-y-1 transform">
                     <div class="text-2xl font-black"><?php echo e(number_format($total_deposits)); ?>+</div>
-                    <div class="text-xs font-medium mt-1 text-emerald-100">📦 Total Setoran Terverifikasi</div>
+                    <div class="text-xs font-medium mt-1 text-emerald-100">Total Setoran Terverifikasi</div>
                 </div>
             </div>
         </div>
@@ -129,17 +131,23 @@
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="bg-emerald-50 p-6 rounded-2xl border border-emerald-100 text-center hover:shadow-md transition">
-                    <div class="text-4xl mb-3">🌿</div>
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
                     <h3 class="font-bold text-slate-800 mb-2">Ramah Lingkungan</h3>
                     <p class="text-xs text-slate-500 leading-relaxed">Membantu masyarakat mengelola sampah anorganik secara terstruktur dan transparan.</p>
                 </div>
                 <div class="bg-teal-50 p-6 rounded-2xl border border-teal-100 text-center hover:shadow-md transition">
-                    <div class="text-4xl mb-3">💰</div>
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
                     <h3 class="font-bold text-slate-800 mb-2">Bernilai Ekonomi</h3>
                     <p class="text-xs text-slate-500 leading-relaxed">Setiap gram sampah dikonversi menjadi saldo rupiah yang bisa dicairkan kapan saja.</p>
                 </div>
                 <div class="bg-amber-50 p-6 rounded-2xl border border-amber-100 text-center hover:shadow-md transition">
-                    <div class="text-4xl mb-3">⭐</div>
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                    </div>
                     <h3 class="font-bold text-slate-800 mb-2">Poin Penghargaan</h3>
                     <p class="text-xs text-slate-500 leading-relaxed">Kumpulkan poin dari setiap setoran dan bersaing di Leaderboard Eco-Hero BOWO.</p>
                 </div>
@@ -158,20 +166,42 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
                 <?php
                     $steps = [
-                        ['no' => '01', 'icon' => '🗂️', 'title' => 'Pilah Sampah',             'desc' => 'Pilah sampah anorganik (botol plastik, kardus, kertas, logam) di rumah dalam keadaan bersih.'],
-                        ['no' => '02', 'icon' => '📝', 'title' => 'Isi Form Setor',            'desc' => 'Masuk ke akun nasabah dan isi form pengajuan setoran sampah sesuai estimasi berat.'],
-                        ['no' => '03', 'icon' => '⚖️', 'title' => 'Penimbangan & Verifikasi', 'desc' => 'Bawa sampah ke lokasi Bank Sampah BOWO untuk ditimbang dan diverifikasi oleh Admin.'],
-                        ['no' => '04', 'icon' => '💳', 'title' => 'Cairkan Saldo & Poin',     'desc' => 'Setelah disetujui, saldo rupiah dan poin kontribusi langsung bertambah di akun kamu.'],
+                        [
+                            'no' => '01',
+                            'svg' => 'M4 6h16M4 12h16M4 18h7',
+                            'title' => 'Pilah Sampah',
+                            'desc' => 'Pilah sampah anorganik (botol plastik, kardus, kertas, logam) di rumah dalam keadaan bersih.'
+                        ],
+                        [
+                            'no' => '02',
+                            'svg' => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+                            'title' => 'Isi Form Setor',
+                            'desc' => 'Masuk ke akun nasabah dan isi form pengajuan setoran sampah sesuai estimasi berat.'
+                        ],
+                        [
+                            'no' => '03',
+                            'svg' => 'M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3',
+                            'title' => 'Penimbangan & Verifikasi',
+                            'desc' => 'Bawa sampah ke lokasi Bank Sampah BOWO untuk ditimbang dan diverifikasi oleh Admin.'
+                        ],
+                        [
+                            'no' => '04',
+                            'svg' => 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z',
+                            'title' => 'Cairkan Saldo & Poin',
+                            'desc' => 'Setelah disetujui, saldo rupiah dan poin kontribusi langsung bertambah di akun kamu.'
+                        ],
                     ];
                 ?>
                 <?php $__currentLoopData = $steps; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $step): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md hover:border-emerald-200 transition group">
-                    <div class="flex items-center gap-3 mb-4">
+                    <div class="flex items-center justify-between mb-4">
                         <span class="w-9 h-9 bg-emerald-600 text-white rounded-xl flex items-center justify-center font-extrabold text-sm shadow-sm shadow-emerald-300 group-hover:bg-emerald-700 transition">
                             <?php echo e($step['no']); ?>
 
                         </span>
-                        <span class="text-2xl"><?php echo e($step['icon']); ?></span>
+                        <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<?php echo e($step['svg']); ?>"/></svg>
+                        </div>
                     </div>
                     <h3 class="font-bold text-slate-800 text-base mb-2"><?php echo e($step['title']); ?></h3>
                     <p class="text-xs text-slate-500 leading-relaxed"><?php echo e($step['desc']); ?></p>
@@ -209,7 +239,7 @@
             <div class="text-center mt-10">
                 <a href="<?php echo e(auth()->check() ? route('user.setor') : route('register')); ?>"
                    class="inline-flex items-center gap-2 px-7 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition hover:-translate-y-0.5 transform text-sm">
-                    Mulai Setor Sampah Sekarang 🚀
+                    Mulai Setor Sampah Sekarang →
                 </a>
             </div>
         </div>

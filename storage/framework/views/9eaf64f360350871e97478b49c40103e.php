@@ -1,3 +1,5 @@
+
+
 <?php $__env->startSection('body'); ?>
     <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-6 sm:p-8 border border-emerald-100 my-auto">
         <div class="text-center mb-6">

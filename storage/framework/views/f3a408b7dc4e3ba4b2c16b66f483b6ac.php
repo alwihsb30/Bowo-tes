@@ -1,3 +1,5 @@
+
+
 <?php $__env->startSection('content'); ?>
     <div class="max-w-2xl mx-auto bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
         <h2 class="text-xl sm:text-2xl font-bold mb-6 text-slate-800">Form Setoran Sampah</h2>

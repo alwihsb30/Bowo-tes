@@ -2,13 +2,31 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\BowoController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NasabahController;
+use App\Http\Controllers\AdminController;
 
-// Halaman Publik
-Route::get('/', [BowoController::class, 'home'])->name('home');
-Route::get('/leaderboard', [BowoController::class, 'leaderboard'])->name('leaderboard');
+/*
+|--------------------------------------------------------------------------
+| Web Routes - Aplikasi Bank Sampah Digital BOWO
+|--------------------------------------------------------------------------
+| Terorganisir berdasarkan hak akses dan modul fitur:
+| 1. Modul Publik (Landing page & Leaderboard)
+| 2. Modul Autentikasi (Login, Register, Logout)
+| 3. Modul Nasabah (Dashboard, Setor Sampah, Riwayat)
+| 4. Modul Admin (Dashboard, Verifikasi, Jenis Sampah, Laporan)
+|--------------------------------------------------------------------------
+*/
 
-// Autentikasi Tamu (Guest)
+// ==========================================
+// 1. MODUL PUBLIK
+// ==========================================
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/leaderboard', [HomeController::class, 'leaderboard'])->name('leaderboard');
+
+// ==========================================
+// 2. MODUL AUTENTIKASI
+// ==========================================
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.process');
@@ -16,23 +34,26 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 });
 
-// Logout (Mendukung GET dan POST agar tidak error jika diklik via link sidebar)
 Route::any('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Area Nasabah
+// ==========================================
+// 3. MODUL NASABAH
+// ==========================================
 Route::middleware(['auth', 'role:nasabah'])->prefix('user')->name('user.')->group(function () {
-    Route::get('/dashboard', [BowoController::class, 'userDashboard'])->name('dashboard');
-    Route::get('/setor', [BowoController::class, 'setorForm'])->name('setor');
-    Route::post('/setor', [BowoController::class, 'setor'])->name('setor.store');
-    Route::get('/riwayat', [BowoController::class, 'riwayat'])->name('riwayat');
+    Route::get('/dashboard', [NasabahController::class, 'dashboard'])->name('dashboard');
+    Route::get('/setor', [NasabahController::class, 'setorForm'])->name('setor');
+    Route::post('/setor', [NasabahController::class, 'setor'])->name('setor.store');
+    Route::get('/riwayat', [NasabahController::class, 'riwayat'])->name('riwayat');
 });
 
-// Area Admin
+// ==========================================
+// 4. MODUL ADMIN
+// ==========================================
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', [BowoController::class, 'adminDashboard'])->name('dashboard');
-    Route::post('/verifikasi/{deposit?}', [BowoController::class, 'verify'])->name('verify');
-    Route::get('/jenis-sampah', [BowoController::class, 'wastes'])->name('wastes');
-    Route::post('/jenis-sampah', [BowoController::class, 'saveWaste'])->name('wastes.store');
-    Route::match(['get', 'post', 'delete'], '/jenis-sampah/{wasteType}/hapus', [BowoController::class, 'deleteWaste'])->name('wastes.delete');
-    Route::get('/laporan', [BowoController::class, 'reports'])->name('reports');
+    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::post('/verifikasi/{deposit_id?}', [AdminController::class, 'verify'])->name('verify');
+    Route::get('/jenis-sampah', [AdminController::class, 'wastes'])->name('wastes');
+    Route::post('/jenis-sampah', [AdminController::class, 'saveWaste'])->name('wastes.store');
+    Route::match(['get', 'post', 'delete'], '/jenis-sampah/{id}/hapus', [AdminController::class, 'deleteWaste'])->name('wastes.delete');
+    Route::get('/laporan', [AdminController::class, 'reports'])->name('reports');
 });
