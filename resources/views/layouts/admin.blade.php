@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/bowo.png') }}?v=2">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'Admin — BOWO' }}</title>
@@ -9,14 +10,64 @@
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <style>
         @media print {
-            aside, header, #sidebar-backdrop, .no-print { display: none !important; }
-            body { background: white !important; }
-            main { padding: 0 !important; width: 100% !important; }
+            @page {
+                size: A4 portrait;
+                margin: 12mm 10mm 15mm 10mm;
+            }
+            aside, header, #sidebar-backdrop, .no-print, #scroll-progress, #back-to-top {
+                display: none !important;
+            }
+            html, body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                height: auto !important;
+                min-height: auto !important;
+                overflow: visible !important;
+                font-size: 10pt !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            main {
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            .print-table {
+                width: 100% !important;
+                min-width: 100% !important;
+                border-collapse: collapse !important;
+                font-size: 8.5pt !important;
+            }
+            .print-table th, .print-table td {
+                border: 1px solid #cbd5e1 !important;
+                padding: 5px 6px !important;
+                line-height: 1.3 !important;
+            }
+            .print-table th {
+                background-color: #f1f5f9 !important;
+                color: #0f172a !important;
+                font-weight: 700 !important;
+            }
+            .print-table tr {
+                page-break-inside: avoid !important;
+            }
+            thead {
+                display: table-header-group !important;
+            }
+            tfoot {
+                display: table-footer-group !important;
+            }
         }
     </style>
     @stack('styles')
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col md:flex-row antialiased">
+<body class="bg-slate-100 text-slate-800 min-h-screen md:h-screen md:overflow-hidden flex flex-col md:flex-row antialiased">
 
     <!-- Mobile Topbar Header (Hanya di layar kecil) -->
     <header class="md:hidden bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-md no-print">
@@ -34,8 +85,8 @@
     <!-- Backdrop Overlay untuk Mobile -->
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-40 hidden md:hidden transition-opacity"></div>
 
-    <!-- Sidebar Admin (Drawer di mobile, static di desktop) -->
-    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 bg-slate-900 text-slate-200 flex flex-col p-6 space-y-6 no-print transform -translate-x-full md:translate-x-0 md:static md:inset-auto transition-transform duration-300 ease-in-out shrink-0 min-h-screen shadow-xl md:shadow-none">
+    <!-- Sidebar Admin (Drawer di mobile, fixed/sticky di desktop) -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 md:w-64 bg-slate-900 text-slate-200 flex flex-col p-6 space-y-6 no-print transform -translate-x-full md:translate-x-0 md:sticky md:top-0 md:inset-auto md:h-screen md:shrink-0 md:overflow-y-auto transition-transform duration-300 ease-in-out shadow-xl md:shadow-none">
         <div class="flex items-center justify-between">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
                 <img src="{{ asset('assets/images/bowo.png') }}" alt="BOWO Logo" class="h-9 w-auto">
@@ -62,12 +113,16 @@
                 <svg class="w-5 h-5 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 <span>Laporan Sistem</span>
             </a>
-            <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="flex items-center gap-3 py-2.5 px-4 text-red-400 hover:bg-slate-800 rounded-xl transition">
-                <svg class="w-5 h-5 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                <span>Logout</span>
-            </a>
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+
+            {{-- Form Logout --}}
+            <form action="{{ route('logout') }}" method="POST" class="w-full">
                 @csrf
+                <button type="submit" class="w-full flex items-center gap-3 py-2.5 px-4 text-red-400 hover:bg-slate-800 rounded-xl transition text-left font-medium">
+                    <svg class="w-5 h-5 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    <span>Logout</span>
+                </button>
             </form>
         </nav>
 
@@ -77,12 +132,18 @@
     </aside>
 
     <!-- Main Content Area -->
-    <main class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0 overflow-y-auto">
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 min-w-0 h-full overflow-y-auto">
         <!-- Flash Messages -->
         @if(session('success'))
             <div class="no-print bg-emerald-100 border border-emerald-400 text-emerald-800 px-4 py-3 rounded-xl text-sm mb-6 flex items-center justify-between shadow-sm">
                 <span>{{ session('success') }}</span>
                 <button type="button" onclick="this.parentElement.remove()" class="text-emerald-800 font-bold ml-2 text-lg leading-none">&times;</button>
+            </div>
+        @endif
+        @if(session('warning'))
+            <div class="no-print bg-amber-100 border border-amber-400 text-amber-800 px-4 py-3 rounded-xl text-sm mb-6 flex items-center justify-between shadow-sm">
+                <span>{{ session('warning') }}</span>
+                <button type="button" onclick="this.parentElement.remove()" class="text-amber-800 font-bold ml-2 text-lg leading-none">&times;</button>
             </div>
         @endif
         @if(session('error'))
@@ -104,7 +165,7 @@
         @yield('content')
     </main>
 
-    <!-- Script Drawer Toggle -->
+    <!-- Script Drawer Toggle & Standar Web State -->
     <script>
         function toggleSidebar() {
             const sidebar = document.getElementById('admin-sidebar');
@@ -121,7 +182,27 @@
                 document.body.classList.remove('overflow-hidden');
             }
         }
+
+        // Auto-close sidebar saat resize ke desktop (≥768px)
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 768) {
+                const sidebar = document.getElementById('admin-sidebar');
+                const backdrop = document.getElementById('sidebar-backdrop');
+                if (sidebar && backdrop) {
+                    sidebar.classList.add('-translate-x-full');
+                    backdrop.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }
+            }
+        });
+
+        // Mencegah konfirmasi resubmission saat menekan back/refresh
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
     </script>
+    <!-- Dynamic Scroll Animation Script -->
+    <script src="{{ asset('assets/js/scroll-animation.js') }}"></script>
     @stack('scripts')
 </body>
 </html>

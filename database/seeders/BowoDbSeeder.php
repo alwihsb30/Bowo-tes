@@ -13,6 +13,15 @@ class BowoDbSeeder extends Seeder
      */
     public function run(): void
     {
+        $adminPassword = config('bowo.seed_admin_password');
+        $nasabahPassword = config('bowo.seed_nasabah_password');
+
+        if (blank($adminPassword) || blank($nasabahPassword)) {
+            throw new \RuntimeException(
+                'Set BOWO_SEED_ADMIN_PASSWORD and BOWO_SEED_NASABAH_PASSWORD in your local .env before seeding.'
+            );
+        }
+
         // 1. Initial Data Users
         DB::table('users')->insert([
             [
@@ -22,7 +31,7 @@ class BowoDbSeeder extends Seeder
                 'email' => 'admin@bowo.id',
                 'phone' => '081234567890',
                 'address' => 'Kantor Pusat BOWO',
-                'password' => Hash::make('admin123'),
+                'password' => Hash::make($adminPassword),
                 'role' => 'admin',
                 'balance' => 0.00,
                 'points' => 0,
@@ -35,7 +44,7 @@ class BowoDbSeeder extends Seeder
                 'email' => 'budi@gmail.com',
                 'phone' => '081298765432',
                 'address' => 'Jl. Merdeka No. 12',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make($nasabahPassword),
                 'role' => 'nasabah',
                 'balance' => 25000.00,
                 'points' => 50,
@@ -48,7 +57,7 @@ class BowoDbSeeder extends Seeder
                 'email' => 'siti@gmail.com',
                 'phone' => '085612345678',
                 'address' => 'Jl. Mawar No. 5',
-                'password' => Hash::make('password123'),
+                'password' => Hash::make($nasabahPassword),
                 'role' => 'nasabah',
                 'balance' => 40000.00,
                 'points' => 80,

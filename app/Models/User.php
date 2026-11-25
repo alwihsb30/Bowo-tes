@@ -20,6 +20,7 @@ class User extends Authenticatable
         'email',
         'phone',
         'address',
+        'avatar',
         'password',
         'role',
         'balance',
@@ -49,5 +50,13 @@ class User extends Authenticatable
     public function target(): HasOne
     {
         return $this->hasOne(Target::class);
+    }
+
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if ($this->avatar && file_exists(public_path('uploads/avatars/' . $this->avatar))) {
+            return asset('uploads/avatars/' . $this->avatar);
+        }
+        return null;
     }
 }

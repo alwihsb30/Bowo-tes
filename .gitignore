@@ -5,6 +5,8 @@
 /public/storage
 /storage/*.key
 .env
+.env.*
+!.env.example
 .env.backup
 .env.production
 .phpunit.result.cache
@@ -18,3 +20,29 @@ yarn-error.log
 .vscode
 /database/*.sqlite
 /database/*.sqlite-journal
+
+# Local data, generated output, and credentials
+*.sql
+/public/setup.php
+/public/uploads/**
+!/public/uploads/**/
+!/public/uploads/**/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+
+# Local AI tools and notes
+AGENT.md
+AGENTS.md
+CLAUDE.md
+/.cursor/
+/.github/copilot*
+/prompt/
+/prompts/
+/catatan-lokal/
+/local-notes/

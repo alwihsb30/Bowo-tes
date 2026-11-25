@@ -10,11 +10,21 @@
             <p class="text-slate-500 mt-0.5 text-xs sm:text-sm">Bank of Waste Online</p>
         </div>
 
+        {{-- Alert Notifikasi Error --}}
         @if(session('error'))
             <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-2.5 rounded-xl mb-4 text-xs sm:text-sm">
                 {{ session('error') }}
             </div>
         @endif
+
+        {{-- Alert Notifikasi Warning (Sesi Bertabrakan / Akses Ditolak) --}}
+        @if(session('warning'))
+            <div class="bg-amber-100 border border-amber-400 text-amber-800 px-4 py-2.5 rounded-xl mb-4 text-xs sm:text-sm">
+                {{ session('warning') }}
+            </div>
+        @endif
+
+        {{-- Alert Notifikasi Success --}}
         @if(session('success'))
             <div class="bg-emerald-100 border border-emerald-400 text-emerald-700 px-4 py-2.5 rounded-xl mb-4 text-xs sm:text-sm">
                 {{ session('success') }}

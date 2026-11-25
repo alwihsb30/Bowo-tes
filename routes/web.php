@@ -34,7 +34,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 });
 
-Route::any('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 // ==========================================
 // 3. MODUL NASABAH
@@ -44,6 +44,8 @@ Route::middleware(['auth', 'role:nasabah'])->prefix('user')->name('user.')->grou
     Route::get('/setor', [NasabahController::class, 'setorForm'])->name('setor');
     Route::post('/setor', [NasabahController::class, 'setor'])->name('setor.store');
     Route::get('/riwayat', [NasabahController::class, 'riwayat'])->name('riwayat');
+    Route::get('/profil', [NasabahController::class, 'profil'])->name('profil');
+    Route::put('/profil', [NasabahController::class, 'updateProfil'])->name('profil.update');
 });
 
 // ==========================================

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('email', 100)->unique();
             $table->string('phone', 20);
             $table->text('address');
+            $table->string('avatar', 255)->nullable();
             $table->string('password', 255);
             $table->string('role', 10)->default('nasabah');   // 'admin' | 'nasabah'
             $table->decimal('balance', 12, 2)->default(0.00);

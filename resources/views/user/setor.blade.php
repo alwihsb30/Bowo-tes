@@ -1,7 +1,7 @@
 @extends('layouts.user', ['title' => 'Setor Sampah — BOWO'])
 
 @section('content')
-    <div class="max-w-2xl mx-auto bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-slate-100">
+    <div class="max-w-2xl mx-auto bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-slate-100" data-aos="fade-up">
         <h2 class="text-xl sm:text-2xl font-bold mb-6 text-slate-800">Form Setoran Sampah</h2>
 
         <form method="POST" action="{{ route('user.setor.store') }}" class="space-y-4 text-sm sm:text-base">

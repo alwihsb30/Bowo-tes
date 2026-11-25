@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+    <link rel="icon" type="image/png" href="{{ asset('assets/images/bowo.png') }}?v=2">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'BOWO — Bank of Waste Online' }}</title>
@@ -23,6 +24,15 @@
 </head>
 <body class="{{ $bodyClass ?? 'bg-slate-50 text-slate-800' }}">
     @yield('body')
+
+    <script>
+        // Mencegah konfirmasi resubmission saat menekan back/refresh
+        if (window.history.replaceState) {
+            window.history.replaceState(null, null, window.location.href);
+        }
+    </script>
+    <!-- Dynamic Scroll Animation Script -->
+    <script src="{{ asset('assets/js/scroll-animation.js') }}"></script>
     @stack('scripts')
 </body>
 </html>

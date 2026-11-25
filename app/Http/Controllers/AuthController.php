@@ -112,8 +112,13 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+
+        try {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        } catch (\Exception $e) {
+            // Abaikan jika sesi sudah kedaluwarsa sebelumnya
+        }
 
         return redirect()->route('login')->with('success', 'Anda telah berhasil keluar.');
     }

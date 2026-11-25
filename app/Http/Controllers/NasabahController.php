@@ -88,4 +88,91 @@ class NasabahController extends Controller
 
         return view('user.riwayat', compact('user', 'transactions'));
     }
+
+    /**
+     * Halaman Profil Nasabah
+     */
+    public function profil(Request $request)
+    {
+        $user = $request->user()->load('target');
+
+        // Statistik ringkas
+        $total_weight   = (float)(Deposit::where('user_id', $user->id)->where('status', 'diverifikasi')->sum('weight') ?? 0);
+        $total_deposits = Deposit::where('user_id', $user->id)->count();
+        $verified_count = Deposit::where('user_id', $user->id)->where('status', 'diverifikasi')->count();
+
+        return view('user.profil', compact('user', 'total_weight', 'total_deposits', 'verified_count'));
+    }
+
+    /**
+     * Update Profil Nasabah
+     */
+    public function updateProfil(Request $request)
+    {
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'name'          => 'required|string|max:100',
+            'email'         => 'required|email|max:100|unique:users,email,' . $user->id,
+            'phone'         => 'required|string|max:20',
+            'address'       => 'required|string',
+            'avatar'        => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:2048',
+            'remove_avatar' => 'nullable|boolean',
+            'password'      => 'nullable|string|min:6|confirmed',
+        ], [
+            'name.required'      => 'Nama lengkap wajib diisi.',
+            'email.required'     => 'Email wajib diisi.',
+            'email.email'        => 'Format email tidak valid.',
+            'email.unique'       => 'Email sudah digunakan pengguna lain.',
+            'phone.required'     => 'Nomor telepon wajib diisi.',
+            'address.required'   => 'Alamat lengkap wajib diisi.',
+            'avatar.image'       => 'File foto profil harus berupa gambar.',
+            'avatar.mimes'       => 'Format foto harus berupa: jpeg, png, jpg, webp, atau gif.',
+            'avatar.max'         => 'Ukuran foto profil maksimal 2MB.',
+            'password.min'       => 'Password baru minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
+        ]);
+
+        $user->name    = $validated['name'];
+        $user->email   = $validated['email'];
+        $user->phone   = $validated['phone'];
+        $user->address = $validated['address'];
+
+        // Hapus foto profil jika dicentang / diminta
+        if ($request->boolean('remove_avatar')) {
+            if ($user->avatar && file_exists(public_path('uploads/avatars/' . $user->avatar))) {
+                @unlink(public_path('uploads/avatars/' . $user->avatar));
+            }
+            $user->avatar = null;
+        }
+
+        // Upload foto profil baru
+        if ($request->hasFile('avatar')) {
+            // Hapus file lama jika ada
+            if ($user->avatar && file_exists(public_path('uploads/avatars/' . $user->avatar))) {
+                @unlink(public_path('uploads/avatars/' . $user->avatar));
+            }
+
+            $file      = $request->file('avatar');
+            $extension = $file->getClientOriginalExtension();
+            $filename  = 'avatar_' . $user->id . '_' . time() . '.' . $extension;
+
+            // Pastikan folder tujuan ada
+            $destinationPath = public_path('uploads/avatars');
+            if (!file_exists($destinationPath)) {
+                mkdir($destinationPath, 0755, true);
+            }
+
+            $file->move($destinationPath, $filename);
+            $user->avatar = $filename;
+        }
+
+        if (!empty($validated['password'])) {
+            $user->password = \Illuminate\Support\Facades\Hash::make($validated['password']);
+        }
+
+        $user->save();
+
+        return back()->with('success', 'Profil dan foto berhasil diperbarui!');
+    }
 }

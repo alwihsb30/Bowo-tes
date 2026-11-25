@@ -2,15 +2,15 @@
 
 @section('body')
     <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div class="text-center mb-8 sm:mb-10">
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-3 mb-4">
-                <img src="{{ asset('assets/images/bowo.png') }}" alt="BOWO Logo" class="h-10 sm:h-12 w-auto">
+        <div class="text-center mb-8 sm:mb-10" data-aos="fade-down">
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-3 mb-4 group">
+                <img src="{{ asset('assets/images/bowo.png') }}" alt="BOWO Logo" class="h-10 sm:h-12 w-auto transition group-hover:scale-105">
             </a>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900">Leaderboard Eco-Hero</h1>
             <p class="text-slate-500 mt-1 text-xs sm:text-sm">Apresiasi khusus nasabah teraktif yang menjaga bumi bersama BOWO.</p>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
             <div class="p-4 sm:p-6 divide-y divide-slate-100">
                 @forelse ($rankings as $index => $rank)
                     @php
@@ -23,7 +23,8 @@
                         };
                         $bg = $pos === 1 ? 'bg-amber-50/60 border border-amber-200/60' : '';
                     @endphp
-                    <div class="flex items-center justify-between py-3.5 sm:py-4 px-3 sm:px-4 rounded-xl {{ $bg }} transition hover:bg-slate-50/80">
+                    <div class="flex items-center justify-between py-3.5 sm:py-4 px-3 sm:px-4 rounded-xl {{ $bg }} transition hover:bg-slate-50/80"
+                         data-aos="fade-up" data-aos-delay="{{ min(500, ($index + 1) * 60) }}">
                         <div class="flex items-center space-x-3 sm:space-x-4 min-w-0 pr-2">
                             <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black border {{ $badgeClass }} shrink-0">
                                 #{{ $pos }}
