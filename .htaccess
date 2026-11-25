@@ -1,12 +1,7 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Paksa HTTPS
-    RewriteCond %{HTTP:X-Forwarded-Proto} !https
-    RewriteCond %{HTTPS} off
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-    # Arahkan semua request ke folder public
+    # Arahkan semua request ke folder public tanpa memaksa HTTPS di localhost
     RewriteRule ^$ public/ [L]
-    RewriteRule (.*) public/$1 [L]
+    RewriteRule ^((?!public/).*)$ public/$1 [L,QSA]
 </IfModule>

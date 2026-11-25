@@ -1,24 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: #F5F4EE;
+        color: #1c1917;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: var(--font-display);
+    }
+}
+
+.font-display {
+    font-family: var(--font-display);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Botanical FinTech — Deep Forest panel texture */
+.bg-forest-dots {
+    background-color: #062C1E;
+    background-image: radial-gradient(rgba(52, 211, 153, 0.16) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Native HTML5 <dialog> smooth open/close transitions */
+dialog {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+    transition:
+        opacity 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+}
+
+dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@starting-style {
+    dialog[open] {
+        opacity: 0;
+        transform: translateY(6px) scale(0.97);
+    }
+}
+
+dialog::backdrop {
+    background-color: rgba(12, 10, 9, 0);
+    backdrop-filter: blur(0px);
+    transition:
+        background-color 200ms ease,
+        backdrop-filter 200ms ease,
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+}
+
+dialog[open]::backdrop {
+    background-color: rgba(12, 10, 9, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+@starting-style {
+    dialog[open]::backdrop {
+        background-color: rgba(12, 10, 9, 0);
+        backdrop-filter: blur(0px);
+    }
+}
+
+/* Purposeful 150ms-220ms microinteractions */
+.tactile-press {
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tactile-press:active {
+    transform: scale(0.98);
+}
+
+.card-lift {
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.card-lift:hover {
+    transform: translateY(-2px);
+}
+
+.estimate-pulse {
+    transition: box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.flash-dismissing {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Custom subtle scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #eceae2;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #10b981;
-    border-radius: 4px;
+    background: #a8a29e;
+    border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
     background: #059669;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm 10mm 15mm 10mm;
+    }
+
+    aside,
+    header,
+    [data-drawer-backdrop],
+    #sidebar-backdrop,
+    .no-print {
+        display: none !important;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        font-size: 10pt !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    main {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        display: block !important;
+    }
+
+    .print-table {
+        width: 100% !important;
+        min-width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8.5pt !important;
+    }
+
+    .print-table th,
+    .print-table td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 5px 6px !important;
+        line-height: 1.3 !important;
+        color: #0f172a !important;
+    }
+
+    .print-table th {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
+    }
+
+    .print-table tr {
+        page-break-inside: avoid !important;
+    }
+
+    thead {
+        display: table-header-group !important;
+    }
+
+    tfoot {
+        display: table-footer-group !important;
+    }
 }
