@@ -123,11 +123,21 @@ class AdminController extends Controller
     }
 
     /**
-     * Hapus Data Jenis Sampah
+     * Hapus atau Nonaktifkan Data Jenis Sampah
      */
     public function deleteWaste(Request $request, $id)
     {
         $waste = WasteType::findOrFail($id);
+
+        if ($waste->deposits()->exists()) {
+            $waste->update(['status' => 'inactive']);
+
+            return redirect()->route('admin.wastes')->with(
+                'warning',
+                'Jenis sampah "' . $waste->name . '" memiliki riwayat setoran sehingga dinonaktifkan (status: inactive) untuk menjaga integritas data.'
+            );
+        }
+
         $waste->delete();
 
         return redirect()->route('admin.wastes')->with('success', 'Jenis sampah berhasil dihapus.');

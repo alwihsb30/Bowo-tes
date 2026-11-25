@@ -56,6 +56,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/verifikasi/{deposit_id?}', [AdminController::class, 'verify'])->name('verify');
     Route::get('/jenis-sampah', [AdminController::class, 'wastes'])->name('wastes');
     Route::post('/jenis-sampah', [AdminController::class, 'saveWaste'])->name('wastes.store');
-    Route::match(['get', 'post', 'delete'], '/jenis-sampah/{id}/hapus', [AdminController::class, 'deleteWaste'])->name('wastes.delete');
+    Route::delete('/jenis-sampah/{id}/hapus', [AdminController::class, 'deleteWaste'])->name('wastes.delete');
     Route::get('/laporan', [AdminController::class, 'reports'])->name('reports');
 });
